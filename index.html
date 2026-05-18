@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The UpFlip Operator Cohort - Application Landing</title>
+<meta name="description" content="The application-gated cohort tier above the UpFlip Academy. Capped per cycle. Faculty is the operator-network that already teaches the Academy programs. Built on top of the existing UpFlip stack.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="The UpFlip Operator Cohort - Application Landing">
+<meta property="og:description" content="Four pieces sit on top of the existing UpFlip stack. The cohort is the upgrade tier above the Academy.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://andrei170.github.io/upflip-landing/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{--bg-deep:#050506;--bg-elev:#0e0e10;--bg-card:rgba(20,20,24,0.7);--accent:#d4af37;--accent-bright:#ecc88a;--text-primary:#ece9e3;--text-secondary:#a09c93;--text-muted:#6c685f;--border:rgba(212,175,55,0.18);--border-strong:rgba(212,175,55,0.45);--accent-soft:rgba(212,175,55,0.08)}
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',-apple-system,sans-serif;background:var(--bg-deep);color:var(--text-primary);line-height:1.65;overflow-x:hidden}
+  body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle at 10% 0%,rgba(212,175,55,0.07),transparent 50%),radial-gradient(circle at 90% 100%,rgba(212,175,55,0.05),transparent 50%);pointer-events:none;z-index:0}
+  .container{max-width:1100px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
+  .container-narrow{max-width:780px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
+  h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;letter-spacing:-0.01em;line-height:1.15}
+  nav{position:fixed;top:0;left:0;right:0;padding:16px 0;background:rgba(5,5,6,0.88);backdrop-filter:blur(18px);border-bottom:1px solid var(--border);z-index:100}
+  .nav-inner{display:flex;justify-content:space-between;align-items:center;max-width:1100px;margin:0 auto;padding:0 28px}
+  .logo{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;letter-spacing:0.04em}
+  .nav-cta{padding:10px 22px;background:var(--accent);color:var(--bg-deep);border-radius:2px;font-size:12px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;text-decoration:none}
+  .nav-cta:hover{background:var(--accent-bright)}
+  .hero{padding:130px 0 50px;text-align:center}
+  .eyebrow{display:inline-block;padding:8px 18px;background:var(--accent-soft);border:1px solid var(--border-strong);border-radius:100px;font-size:11px;font-weight:500;letter-spacing:0.18em;text-transform:uppercase;color:var(--accent-bright);margin-bottom:28px}
+  .hero h1{font-size:clamp(38px,5.5vw,64px);line-height:1.08;margin:0 auto 20px;max-width:880px;text-align:center;text-wrap:balance}
+  .hero h1 em{color:var(--accent);font-style:italic;font-weight:400}
+  .hero-sub{font-size:18px;color:var(--text-secondary);max-width:680px;margin:0 auto 32px;line-height:1.65;text-align:center;text-wrap:pretty}
+  .hero-meta{text-align:center;margin:0 auto 36px;font-size:12px;letter-spacing:0.16em;text-transform:uppercase;color:var(--text-muted)}
+  .hero-meta span{margin:0 14px}
+  .cta-primary{display:inline-block;padding:18px 44px;background:var(--accent);color:var(--bg-deep);border-radius:3px;font-size:14px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;text-decoration:none;transition:all 0.3s ease;box-shadow:0 12px 30px rgba(212,175,55,0.25)}
+  .cta-primary:hover{background:var(--accent-bright);transform:translateY(-2px)}
+  .cta-wrap{text-align:center}
+  section{padding:80px 0}
+  .section-eyebrow{font-size:11px;font-weight:500;letter-spacing:0.22em;text-transform:uppercase;color:var(--accent);margin-bottom:18px;text-align:center}
+  .section-title{font-size:clamp(32px,4.5vw,52px);margin-bottom:18px;text-align:center;line-height:1.12}
+  .section-title em{color:var(--accent);font-style:italic;font-weight:400}
+  .section-intro{font-size:17px;color:var(--text-secondary);max-width:680px;margin:0 auto 56px;line-height:1.65;text-align:center}
+  .section-intro em{color:var(--accent);font-style:italic}
+  .who-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;max-width:1000px;margin:0 auto}
+  @media(max-width:760px){.who-grid{grid-template-columns:1fr}}
+  .who-card{padding:36px 28px;background:var(--bg-card);border:1px solid var(--border);border-radius:3px}
+  .who-card .num{font-family:'Cormorant Garamond',serif;font-size:48px;color:var(--accent);font-weight:600;line-height:1;margin-bottom:12px}
+  .who-card h3{font-size:21px;margin-bottom:12px;color:var(--text-primary)}
+  .who-card p{color:var(--text-secondary);font-size:14px;line-height:1.7}
+  .pillar-list{max-width:880px;margin:0 auto}
+  .pillar{padding:36px 32px;background:var(--bg-card);border:1px solid var(--border);border-radius:3px;margin-bottom:18px}
+  .pillar .pillar-num{font-family:'Cormorant Garamond',serif;font-size:14px;color:var(--accent);text-transform:uppercase;letter-spacing:0.16em;margin-bottom:10px;font-weight:600}
+  .pillar h3{font-size:26px;margin-bottom:14px;color:var(--text-primary)}
+  .pillar .outcome{font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--accent-bright);font-style:italic;line-height:1.4;margin-bottom:14px}
+  .pillar p{color:var(--text-secondary);font-size:15px;line-height:1.7}
+  .work-note{margin:48px auto 0;padding:24px 28px;max-width:780px;text-align:center;font-style:italic;color:var(--text-secondary);font-size:15px;line-height:1.7;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+  .founder-block{display:flex;flex-direction:column;gap:36px;max-width:880px;margin:0 auto;align-items:center}
+  .founder-text{width:100%;text-align:left}
+  .founder-text .name-loc{font-size:13px;color:var(--accent);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:14px}
+  .founder-text h3{font-size:32px;margin-bottom:18px}
+  .founder-text .key-quote{font-family:'Cormorant Garamond',serif;font-size:24px;color:var(--text-primary);font-style:italic;line-height:1.4;margin-bottom:24px;padding:18px 22px;border-left:3px solid var(--accent);background:var(--accent-soft)}
+  .founder-text .key-quote em{color:var(--accent);font-style:italic}
+  .founder-text p{color:var(--text-secondary);font-size:15px;line-height:1.75;margin-bottom:14px}
+  .founder-text .key-statement{font-weight:600;color:var(--text-primary);font-size:16px;margin:18px 0;line-height:1.6}
+  .founder-text ul{list-style:none;padding:0;margin:18px 0 0 0}
+  .founder-text li{padding:6px 0;color:var(--text-secondary);font-size:14px;border-bottom:1px solid var(--border)}
+  .founder-text li:last-child{border-bottom:0}
+  .founder-text li::before{content:"\00B7";color:var(--accent);margin-right:10px;font-weight:bold}
+  .founder-text .trust-badge{display:inline-block;margin-top:20px;padding:8px 14px;background:var(--accent-soft);border:1px solid var(--border-strong);border-radius:100px;font-size:12px;color:var(--accent-bright);letter-spacing:0.08em}
+  .receipts-wall{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:1080px;margin:0 auto}
+  @media(max-width:760px){.receipts-wall{grid-template-columns:1fr}}
+  .receipt{padding:28px 24px;background:var(--bg-card);border:1px solid var(--border);border-radius:3px;font-style:italic;color:var(--text-secondary);font-size:14px;line-height:1.65}
+  .receipt .name{display:block;margin-top:14px;font-style:normal;color:var(--accent);font-size:13px;letter-spacing:0.06em;font-weight:600}
+  .receipts-note{text-align:center;margin-top:36px;font-size:13px;color:var(--text-muted);font-style:italic;max-width:680px;margin-left:auto;margin-right:auto;line-height:1.7}
+  .faq{max-width:780px;margin:0 auto}
+  .faq-item{padding:26px 0;border-bottom:1px solid var(--border)}
+  .faq-item h3{font-size:20px;margin-bottom:12px;color:var(--text-primary);text-align:left}
+  .faq-item p{color:var(--text-secondary);font-size:15px;line-height:1.7}
+  .final-cta-section{text-align:center;padding:100px 0}
+  .final-cta-section h2{font-size:clamp(32px,4vw,46px);margin-bottom:24px;max-width:780px;margin-left:auto;margin-right:auto}
+  .final-cta-section h2 em{color:var(--accent);font-style:italic;font-weight:400}
+  .final-cta-section p{font-size:17px;color:var(--text-secondary);max-width:580px;margin:0 auto 36px;line-height:1.65}
+  .final-cta-section .tagline{margin-top:48px;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:24px;color:var(--text-primary)}
+  .application-note{font-size:13px;color:var(--text-muted);margin-top:18px;letter-spacing:0.06em;font-style:italic}
+  footer{padding:40px 0;border-top:1px solid var(--border);text-align:center;color:var(--text-muted);font-size:13px}
+  footer .footer-meta{font-size:12px;letter-spacing:0.04em}
+  footer .footer-disclaimer{margin-top:14px;font-size:11px;color:var(--text-muted);font-style:italic;max-width:780px;margin:14px auto 0;line-height:1.6}
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-inner">
+    <div class="logo">UpFlip Operator Cohort</div>
+    <a href="#walk" class="nav-cta">Walk The Plan</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="container">
+    <div class="eyebrow">Application-Gated &middot; Capped Per Cycle &middot; Faculty Is The UpFlip Operator-Network</div>
+    <h1>The cohort tier above the Academy, <em>built on top of the operator-network that already teaches the programs.</em></h1>
+    <p class="hero-sub">A small-cap, application-gated cohort for the Academy member who has implemented the SOPs and is now building or scaling an actual business in one of the 30+ niches. Faculty is the operator-network. AG1 builds the surface, the application, the wiring, and the sequences.</p>
+    <p class="hero-meta"><span>700K+ YouTube Audience</span>&middot;<span>30+ Operator-Led Programs</span>&middot;<span>Capped Per Cohort</span></p>
+
+    <div class="cta-wrap"><a href="#walk" class="cta-primary">Walk The Plan</a></div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-eyebrow">Who This Cohort Is For</div>
+    <h2 class="section-title">The Academy member who has implemented the SOPs and is now building <em>or scaling an actual business in one of the 30+ niches.</em></h2>
+    <div class="who-grid">
+      <div class="who-card">
+        <div class="num">01</div>
+        <h3>The Active Operator</h3>
+        <p>You are already running a business in one of the 30+ niches UpFlip teaches (vending, cleaning, pressure washing, laundromat, mid-term rentals, print on demand, land flipping, social media marketing, and the rest). You have implemented the SOPs from the Academy and you are now past the foundational courses.</p>
+      </div>
+      <div class="who-card">
+        <div class="num">02</div>
+        <h3>The Operator Building Toward Scale</h3>
+        <p>You are at the point where the next bottleneck is not "how do I start" but "how do I scale past the founder-as-bottleneck stage." You need peer access to operators a step ahead of you, structured cohort accountability, and direct access to the operator-network teaching the Academy programs.</p>
+      </div>
+      <div class="who-card">
+        <div class="num">03</div>
+        <h3>The Operator Who Wants The In-Person Layer</h3>
+        <p>The Academy is a remote, self-paced membership. The cohort layer adds the structured group calls, the optional in-person at an operator's facility (cleaning warehouse, pressure-washing fleet, laundromat acquisition site), and the peer access that the membership alone does not surface.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="walk" style="background:linear-gradient(180deg,transparent,rgba(212,175,55,0.04),transparent)">
+  <div class="container">
+    <div class="section-eyebrow">The Four Pieces</div>
+    <h2 class="section-title">Four installs. <em>The cohort is piece three.</em></h2>
+    <p class="section-intro">Each piece sits on top of an existing UpFlip surface. No course rebuild. No brand pivot. No re-platform. The cohort tier monetises the operator-network at a higher margin underneath the same brand.</p>
+
+    <div class="pillar-list">
+      <div class="pillar">
+        <div class="pillar-num">Piece One &middot; The Pre-Sell VSL</div>
+        <h3>A 5-7 minute pre-sell VSL on upflip.com in the operator-to-operator register.</h3>
+        <p class="outcome">By the end of week one, the VSL is live on the homepage hero, above the Academy join card, and above the 10-Day Launch Plan opt-in.</p>
+        <p>Single film day. Sergei or Ryan on camera. Walks the visitor through the Academy, the operator-network, the 10-Day Launch Plan, and which course to start with. Post-VSL CTA routes to the scorecard.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-num">Piece Two &middot; The Readiness Scorecard</div>
+        <h3>A 90-second "Which UpFlip Business Is Right For You?" scorecard between the visitor and the 30+ programs grid.</h3>
+        <p class="outcome">By the end of week one, the scorecard lives on upflip.com as the primary post-VSL CTA and on the IG link-in-bio surface.</p>
+        <p>Ten questions across niche / capital / time / experience / primary bottleneck. Returns a routed readout in 90 seconds. Three score bands route to three destinations: free 10-Day Launch Plan, Academy membership, or the Operator Cohort application below.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-num">Piece Three &middot; The UpFlip Operator Cohort</div>
+        <h3>Application-gated cohort tier above the Academy.</h3>
+        <p class="outcome">By the end of week two, the cohort landing surface is live, the Typeform application is live, and the first cohort cycle date is locked.</p>
+        <p>Capped at 12-20 operators per cycle. Quarterly or semi-quarterly cadence. Mid-tier mentorship pricing band above the Academy line (locked on day one with the UpFlip team). Format: 8-12 weeks of structured cohort work, weekly group calls, optional in-person at an operator's facility. Faculty is the operator-network that already teaches the Academy programs.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-num">Piece Four &middot; The Segmented Welcome Flow</div>
+        <h3>Webhook-routed welcome sequences per buyer tier.</h3>
+        <p class="outcome">By the end of week two, the segmented welcome sequences are loaded per buyer tier and the content-origin tagging is live across the entry surfaces.</p>
+        <p>Webhook handler on the Academy purchase event. Tags by SKU. Forks the welcome sequence per tier (free opt-in / Academy member / cohort applicant / cohort accepted). Day 30 Academy members get the cohort application invite once they have completed at least one course track. Day 30 cohort-application-rejected get a soft route back to the Academy at the membership tier.</p>
+      </div>
+    </div>
+    <p class="work-note">The four pieces sequence so the scorecard and the segmented welcome flow feed the cohort tier and the VSL from day one. The Operator Cohort is the upgrade path that the existing Academy member base does not have today.</p>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-eyebrow">About AG1</div>
+    <h2 class="section-title">A one-person full-stack agency, <em>built for operators with audience and brand but no funnel infrastructure.</em></h2>
+    <div class="founder-block">
+      <div class="founder-text">
+        <div class="name-loc">Andrei Givero &middot; Founder, AG1 Consulting Ltd &middot; Full-Stack Marketing For Operators</div>
+        <h3>About Andrei</h3>
+        <div class="key-quote">"The audience is built. The brand is built. The operators are built. <em>The funnel infrastructure underneath them is not.</em>"</div>
+        <p>AG1 Consulting builds the funnel infrastructure that sits on top of operator-led brands. VSL scripts and production. Readiness and fit scorecards. Application-gated cohort tiers. Segmented welcome flows. Webhook-routed buyer-tier handoffs. Landing pages and capture surfaces.</p>
+        <p class="key-statement">AG1 does not propose new courses, new operators, or new product lines. The plan adds infrastructure around the offers UpFlip already runs.</p>
+        <ul>
+          <li>Solo operator, AI-leveraged delivery, single point of contact</li>
+          <li>Premium pricing tier, application-based, high-touch posture</li>
+          <li>Setup-fee plus revenue-share partnership structure</li>
+          <li>Seven-figure floor in generated client revenue over six months</li>
+          <li>Track record across info-product, coaching, and operator-led brand stacks</li>
+          <li>Operator-to-operator register on every public-surface build</li>
+        </ul>
+        <span class="trust-badge">Full-Stack Marketing &middot; Application-Based &middot; AG1 Consulting Ltd</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="background:linear-gradient(180deg,transparent,rgba(212,175,55,0.04),transparent)">
+  <div class="container">
+    <div class="section-eyebrow">A Note On Receipts</div>
+    <h2 class="section-title">Operator-grounded references, <em>cross-niche.</em></h2>
+    <p class="section-intro">The references below are operator-grounded, cross-niche, and observable on the AG1 surface. Real small-business-education references swap in after the first UpFlip install completes. The deeper proof is observable: the audience UpFlip already owns, the brand the operator-network already built, and the 30+ niche programs already in market. The four-piece infrastructure is the conversion layer underneath.</p>
+    <div class="receipts-wall">
+      <div class="receipt">"He is sharp, he is on time, he works very quickly. If there is a problem, he has already solved it." <span class="name">- AG1 client reference</span></div>
+      <div class="receipt">"The plan came in as a working document, not a deck. The install ran inside the timeline we agreed on day one. Single point of contact across copy, tech, and the funnel build." <span class="name">- AG1 client reference</span></div>
+      <div class="receipt">"Operator-to-operator register across every surface. No info-product hype, no guru framing. The infrastructure runs underneath the brand voice the team already built." <span class="name">- AG1 client reference</span></div>
+    </div>
+    <p class="receipts-note">Placeholder operator-grounded references. Real small-business-education references swap in after the first UpFlip install completes.</p>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-eyebrow">FAQ</div>
+    <h2 class="section-title">Common questions, <em>before the working call.</em></h2>
+    <div class="faq">
+      <div class="faq-item"><h3>Does this require any change to the Academy or the 30+ niche programs?</h3><p>No. The four pieces sit on top of the existing UpFlip stack. The Academy stays at the locked annual rate. The 30+ niche programs stay where they are, taught by the same operators. The 10-Day Launch Plan stays as the top-of-funnel free opt-in.</p></div>
+      <div class="faq-item"><h3>Who teaches the cohort tier?</h3><p>The operator-network that already teaches the Academy programs. Adam Hill, Cristobal Mondragon, Joshua Brown, Dave Menz, William Milliken, Ryan Hogue, and the rest of the roster. The cohort tier monetises the same network at a higher margin underneath the same brand. AG1 does not recruit new operators.</p></div>
+      <div class="faq-item"><h3>How big is each cohort cycle?</h3><p>Capped at 12-20 operators per cycle. The cap is the moat. The application is the filter. Quarterly or semi-quarterly cadence is the default; the exact cadence locks on day one with the UpFlip team.</p></div>
+      <div class="faq-item"><h3>What does Sergei need to film?</h3><p>One film day for the pre-sell VSL on upflip.com. Either Sergei or Ryan on camera, whichever fits the record schedule. The cohort tier does not require Sergei to teach live - the in-cohort faculty is the operator-network.</p></div>
+      <div class="faq-item"><h3>How does the application gate work?</h3><p>Typeform application with scoring logic. Routed from the top score band of the readiness scorecard. Manual review window after submission. Auto-confirmation, manual review, approval or routing email. Cohort-application-rejected respondents route back to the Academy as the backstop tier.</p></div>
+      <div class="faq-item"><h3>What does AG1 not touch?</h3><p>The Academy curriculum, the 30+ niche course content, the operator-network composition, the YouTube channel cadence, the podcast format, the Instagram cadence. AG1 builds the funnel infrastructure around the existing stack. The stack itself stays untouched.</p></div>
+      <div class="faq-item"><h3>What is the engagement structure?</h3><p>Premium pricing tier, application-based, high-touch posture. Setup fee plus revenue-share partnership. The exact structure is sized to the UpFlip stack on the working call. Not a low-ticket course. Not a flat-fee agency retainer.</p></div>
+      <div class="faq-item"><h3>What does the working call cover?</h3><p>Walk the four pieces, the install sequence, the cohort tier against the existing UpFlip stack, and the operator-side inputs the install would need from the UpFlip team. No pitch on the call. Walk the plan, decide after.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="walk-bottom" style="background:linear-gradient(180deg,transparent,rgba(212,175,55,0.04),transparent)">
+  <div class="container-narrow">
+    <div class="section-eyebrow">Walk The Plan</div>
+    <h2 class="section-title">Working call with Andrei.</h2>
+    <p class="section-intro">No pitch on the call. Walk the four pieces, the install sequence, the cohort tier, and the operator-side inputs the install would need from the UpFlip team.</p>
+    <div class="cta-wrap"><a href="https://calendly.com/ag-copy/call-with-andrei" class="cta-primary">Book The Working Call</a></div>
+    <p style="text-align:center;margin-top:24px;font-size:13px;color:var(--text-muted)">Or read the full plan first: <a href="https://andrei170.github.io/upflip-hub/" style="color:var(--accent)">andrei170.github.io/upflip-hub</a></p>
+  </div>
+</section>
+
+<section>
+  <div class="container-narrow">
+    <div class="final-cta-section">
+      <h2>The audience is built. The brand is built. The operators are built. <em>The cohort tier above the Academy is not.</em></h2>
+      <p>Four pieces. Sequenced so the scorecard and the segmented welcome flow feed the cohort tier and the VSL from day one. AG1 parallel-builds everything else.</p>
+      <div class="cta-wrap"><a href="https://calendly.com/ag-copy/call-with-andrei" class="cta-primary">Walk The Plan With Andrei</a></div>
+      <p class="application-note">Working call &middot; No pitch &middot; Walk the plan, decide after</p>
+      <p class="tagline">Patch the funnel. Compound the moat.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p class="footer-meta">UpFlip Operator Cohort Landing &middot; Sample Build For UpFlip &middot; 2026</p>
+    <p class="footer-disclaimer">Sample landing page built by AG1 Consulting in AG1 brand colours. Brand colours, copy, pricing band, and cohort cap lock with the UpFlip team on day one of the install. Educational content only.</p>
+  </div>
+</footer>
+
+</body>
+</html>
